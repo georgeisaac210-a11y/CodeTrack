@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Student Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar"><h1>📚 AI Student Planner</h1>
+    <div id="who" hidden><span id="whoName"></span> <button id="logout" class="secondary light">Log out</button></div></div>
+  <nav id="nav" hidden>
+    <button data-tab="courses" class="active">Courses</button>
+    <button data-tab="plan">Weekly Plan</button>
+    <button data-tab="quiz">Quizzes</button>
+    <button data-tab="study">Study Options</button>
+  </nav>
+</header>
+
+<main>
+  <section id="auth" class="card-wrap">
+    <h2>Raise your grades with a plan that fits your week</h2>
+    <p>Log in, enter your latest test scores and the hours you can study, and get a plan built for your courses.</p>
+    <div class="grid two">
+      <button id="tabLogin" aria-selected="true" class="tabbtn">Log in</button>
+      <button id="tabRegister" aria-selected="false" class="tabbtn">Create account</button>
+    </div>
+    <div id="nameField" hidden><label for="name">Name</label><input id="name" autocomplete="name"></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="password">Password (8+ characters)</label><input id="password" type="password" autocomplete="current-password">
+    <p><button id="authBtn">Log in</button></p>
+    <p id="authMsg" class="msg" role="alert"></p>
+  </section>
+
+  <section id="courses" class="tab" hidden>
+    <h2>Add a course</h2>
+    <div class="grid">
+      <input id="c-name" placeholder="Course name (e.g. Calculus II)">
+      <input id="c-grade" type="number" min="0" max="100" placeholder="Latest score %">
+      <input id="c-target" type="number" min="0" max="100" placeholder="Goal % (optional)">
+      <select id="c-load"><option value="1">Light workload</option><option value="2" selected>Medium workload</option><option value="3">Heavy workload</option></select>
+      <label>Next exam <input id="c-exam" type="date"></label>
+      <label>Assignment due <input id="c-due" type="date"></label>
+    </div>
+    <button id="add-course">Add course</button>
+    <label class="inline">Study hours available per week
+      <input id="hours" type="number" min="1" max="100" value="10"></label>
+    <label class="inline" style="max-width:none">Anything else? (optional)
+      <input id="notes" placeholder="e.g. I work evenings, I struggle with word problems"></label>
+    <div id="course-list"></div>
+  </section>
+
+  <section id="plan" class="tab" hidden>
+    <h2>Your weekly plan</h2>
+    <button id="make-plan">Generate plan</button>
+    <button id="ai-plan" class="secondary">Get AI advice</button>
+    <div id="plan-out"></div>
+    <pre id="ai-out" class="plan"></pre>
+    <details id="historyBox" hidden><summary>Past AI plans</summary><div id="history"></div></details>
+  </section>
+
+  <section id="quiz" class="tab" hidden>
+    <h2>Quizzes</h2>
+    <div class="grid"><select id="q-course"></select><button id="start-quiz">Start quiz</button></div>
+    <div id="quiz-area"></div>
+    <details><summary>Add your own question</summary>
+      <input id="n-q" placeholder="Question">
+      <input id="n-a" placeholder="Correct answer">
+      <input id="n-w1" placeholder="Wrong answer 1">
+      <input id="n-w2" placeholder="Wrong answer 2">
+      <button id="add-q">Save question</button>
+    </details>
+  </section>
+
+  <section id="study" class="tab" hidden>
+    <h2>Study options</h2>
+    <p>Methods for each course, based on how risky it looks.</p>
+    <div id="study-out"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
